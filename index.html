@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+    <title>x</title>
+</head>
+<body>
+
+    <nav>
+        <a href="#sec4">Canción</a>
+    </nav>
+
+    <section id="sec1">
+        <h1>LO QUE QUIERO DECIR</h1>
+        <h6 class="nv">¿QUIERES SER MI NOVIA?</h6>
+    </section>
+
+    <section id="sec2">
+        <img src="img/1.jpg">
+        <img src="img/2.jpg">
+        <img src="img/3.jpg">
+    </section>
+
+    <section id="sec3">
+    <div class="sec3-contenido">
+        <p>
+            A veces la vida conecta personas de la forma más inesperada. Lo que comenzó como un simple juego y risas sin importancia terminó convirtiéndose en algo mucho más profundo. Jamás imaginé que de un espacio virtual surgiría una conexión tan genuina. Tú desde Sonora y yo desde la CDMX, separados por kilómetros, pero cada vez más cerca en pensamientos y sentimientos, demostrando que la distancia no siempre define lo que se siente.
+        </p>
+
+        <p>
+            Al inicio todo parecía casual: una partida más, mensajes sin intención y conversaciones que poco a poco se volvieron parte de la rutina. Sin darme cuenta, empezaste a ocupar un lugar especial en mis días. Tu manera directa de ser, tu carácter firme y tu sinceridad sin máscaras fueron lo que más me atrapó. Compartir momentos, historias de la prepa, emociones buenas y malas, creó una confianza que creció de forma natural, incluso detrás de una pantalla.
+        </p>
+
+        <p>
+            Con el tiempo, ese cariño se volvió más fuerte. Me gusta escucharte, conocer cada parte de ti, incluso aquello que llamas defectos, porque para mí todo eso te hace auténtica. Aunque la distancia exista, siento tu cercanía y no dejo de imaginar el día en que podamos vernos frente a frente. No sé qué nos tenga preparado el destino, pero sí sé que no quiero perder esta conexión tan especial que llegó sin aviso y hoy significa tanto para mí.
+        </p>
+    </div>
+</section>
+
+    <section id="sec4">
+        <div class="container">
+        <video id="bgVideo" autoplay muted>
+            <source src="clip.mp4" type="video/mp4">
+        </video>
+        <div class="overlay">
+            <div class="map">
+                <h1>NIGHT - PACIFIKO K </h1>
+                <h2>Te la Dedico...</h2>
+            </div>
+            <button id="playPauseBtn">Reproducir Música</button>
+        </div>
+    </div>
+    
+    <script>
+        const video = document.getElementById("bgVideo");
+        const playPauseBtn = document.getElementById("playPauseBtn");
+    
+        playPauseBtn.addEventListener("click", function () {
+            if (video.muted) {
+                video.muted = false;
+                video.play();
+                playPauseBtn.textContent = "Pausar Música";
+            } else {
+                video.muted = true;
+                video.pause();
+                playPauseBtn.textContent = "Reproducir Música";
+            }
+        });
+    </script>
+    </section>
+    <section id="sec5">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+        <div class="glass-container">
+        <script>
+            const text = "¿?";
+const colors = ["#A020F0", "#001845", "#023E7D"];
+const section = document.querySelector("#sec5 .glass-container");
+const container = document.createElement("div");
+container.style.fontSize = "100px";
+container.style.fontWeight = "bold";
+container.style.display = "flex";
+container.style.gap = "5px";
+container.style.justifyContent = "center";
+section.appendChild(container);
+
+text.split("").forEach((char, index) => {
+    const span = document.createElement("span");
+    span.textContent = char;
+    span.style.transition = "color 0.5s ease-in-out";
+    container.appendChild(span);
+
+    setInterval(() => {
+        span.style.color = colors[(index + Math.floor(Date.now() / 500)) % colors.length];
+    }, 500);
+});
+
+        </script>
+        <a href="#car" class="vis">Escribir</a>
+    </section>
+    <div class="container" id="car">
+        <h1>Y TE VULEVO A PREGUNTAR JAJAJA</h1>
+        <p style="padding-bottom: 15px;">Si no te acuerdas da clic en el enunciado de abajo jsdskdf </p>
+        <a href="#sec1">¿Qué te Pregunto?</a>
+        <button onclick="mostrarInput()">Aqui!! heyy aquii dame clic</button>
+        <textarea id="carta" placeholder="Hechale aver dime si si o si no, por que si no me voy awuitar :( "></textarea>
+        <button id="enviar" onclick="generarPDF()" style="display: none;">Enviar por WhatsApp</button>
+    </div>
+
+    <script>
+        function mostrarInput() {
+            document.getElementById("carta").style.display = "block";
+            document.getElementById("enviar").style.display = "inline-block";
+        }
+
+        function generarPDF() {
+            const { jsPDF } = window.jspdf;
+            let doc = new jsPDF();
+            let texto = document.getElementById("carta").value;
+
+            if (texto.trim() === "") {
+                alert("Por favor, dame tu respuesta");
+                return;
+            }
+
+            doc.text(texto, 10, 20);
+            doc.save("Feliz 2026 JAJA.pdf");
+            let numero = "5581349557";
+            let mensaje = encodeURIComponent(texto);
+            window.open(`https://wa.me/${numero}?text=${mensaje}`, "_blank");
+        }
+    </script>
+</div>
+</body>
+</html>
